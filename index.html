@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Private page</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><style>:root{color-scheme:light dark}body{margin:0;min-height:100vh;display:grid;place-items:center;font:18px/1.5 system-ui,sans-serif;background:light-dark(#f0f0e6,#0c0b0a);color:light-dark(#000,#f0f0e6)}p{max-width:26em;padding:24px;text-align:center}</style></head><body><p id="m">Opening…</p><script>
+(async()=>{const m=document.getElementById('m'),h=location.hash,un=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));let k='';
+if(h.startsWith('#k=')){k=h.slice(3);try{localStorage.setItem('family-key',k)}catch{}}else{try{k=localStorage.getItem('family-key')||''}catch{}}
+if(!k){m.textContent='This page is private. Please open it with the full link you were sent.';return}
+try{const b=un(await(await fetch('data.txt',{cache:'no-cache'})).text()),key=await crypto.subtle.importKey('raw',un(k),'AES-GCM',false,['decrypt']);
+const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12)));
+if(h.startsWith('#k='))history.replaceState(null,'',location.pathname);document.open();document.write(t);document.close()}
+catch(e){try{localStorage.removeItem('family-key')}catch{}m.textContent='This link did not work. Please open it with the full link you were sent.'}})()
+</script></body></html>
